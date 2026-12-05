@@ -1,6 +1,6 @@
-# DuoMoonShot
+# DuoMoonshot
 
-Marketing site, support page and privacy policy for DuoMoonShot, a word-guessing game with a lander on the line, made for iPhone Duo.
+Marketing site, support page and privacy policy for DuoMoonshot, a word-guessing game with a lander on the line, made for iPhone Duo.
 
 Live at <https://halans.github.io/DuoMoonshot/>, served by GitHub Pages from the `main` branch.
 
