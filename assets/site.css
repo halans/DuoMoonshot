@@ -1,0 +1,169 @@
+/* DuoMoonShot: styled like a page from an Apollo flight manual. */
+:root {
+  --paper: #f7f0e1;
+  --surface: #fcf8ee;
+  --ink: #1a2940;
+  --ink-2: #454f61;
+  --rust: #a83d1a;
+  --signal: #33547f;
+  --amber: #f2bf59;
+  --night: #121c38;
+  --night-2: #2a3a5e;
+  --panel-text: #f5f0e3;
+  --line: rgba(26, 41, 64, 0.18);
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --serif: "New York", "Iowan Old Style", Georgia, serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141c29;
+    --surface: #1f2a3d;
+    --ink: #ede6d4;
+    --ink-2: #c7c2b3;
+    --rust: #f28c61;
+    --signal: #8cb8e6;
+    --line: rgba(237, 230, 212, 0.18);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--signal); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+/* Monospaced capitals, like the labels on a manual page. */
+.label, .eyebrow, .nav ul, .fig {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.eyebrow { color: var(--rust); margin: 0 0 12px; }
+.eyebrow .num { color: var(--ink); margin-right: 0.6em; }
+
+h1, h2, h3 { line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 850; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-weight: 800; }
+h3 { font-size: 1.2rem; font-weight: 750; letter-spacing: -0.01em; }
+.lede { font-family: var(--serif); font-size: 1.2rem; color: var(--ink-2); max-width: 36em; }
+.prose { font-family: var(--serif); color: var(--ink-2); }
+
+/* Header */
+header { border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -0.01em; }
+.brand img { border-radius: 8px; }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav ul a { color: var(--ink); text-decoration: none; }
+.nav ul a:hover { color: var(--rust); }
+
+/* The manual's running head: a heavy rule over a thin one. */
+.running-head { border-top: 5px solid var(--ink); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: 8px 0; margin-bottom: 40px; }
+.running-head .label:last-child { color: var(--rust); }
+
+section { padding: 72px 0; }
+section + section { border-top: 1px solid var(--line); }
+
+/* Hero: the night sky, as on the Moon board. */
+.hero { background: linear-gradient(var(--night), var(--night-2)); color: var(--panel-text); padding: 72px 0 0; overflow: hidden; }
+.hero .eyebrow { color: var(--amber); }
+.hero h1 .accent { color: var(--amber); }
+.hero .lede { color: #c9c3b4; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: end; }
+.hero-copy { padding-bottom: 72px; }
+.hero-shots { display: flex; gap: 18px; align-items: flex-end; justify-content: center; }
+.hero-shots .device { width: 46%; }
+.hero-shots .device:first-child { transform: translateY(24px) rotate(-3deg); }
+.hero-shots .device:last-child { transform: rotate(3deg); }
+
+.device { border: 8px solid #1b1a17; border-bottom-width: 0; border-radius: 26px 26px 0 0; overflow: hidden; background: #1b1a17; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.device.whole { border-bottom-width: 8px; border-radius: 26px; }
+
+.cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 28px; }
+.badge-soon { display: inline-flex; flex-direction: column; padding: 10px 18px; border: 1.5px solid var(--panel-text); border-radius: 10px; color: var(--panel-text); line-height: 1.2; }
+.badge-soon small { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+.badge-soon strong { font-size: 1.2rem; }
+.requires { font-size: 0.9rem; color: #c9c3b4; }
+
+/* Sections */
+.section-head { max-width: 42em; margin-bottom: 40px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+.card { background: var(--surface); border: 1.5px solid var(--ink); border-radius: 4px; padding: 24px; box-shadow: 3px 3px 0 rgba(26, 41, 64, 0.2); }
+.card .fig { color: var(--rust); margin-bottom: 10px; display: block; }
+.card p { margin: 0; color: var(--ink-2); font-family: var(--serif); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.split.reverse > :first-child { order: 2; }
+.duo-pair { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: end; }
+
+.checks { list-style: none; padding: 0; margin: 20px 0 0; }
+.checks li { position: relative; padding-left: 28px; margin-bottom: 12px; font-family: var(--serif); color: var(--ink-2); }
+.checks li::before { content: ""; position: absolute; left: 4px; top: 0.55em; width: 10px; height: 10px; border-radius: 50%; background: var(--rust); }
+.checks strong { color: var(--ink); font-family: var(--sans); }
+
+/* Missions: one figure per world, captioned like a manual. */
+.missions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; }
+.mission figure { margin: 0; }
+.mission img { border-radius: 14px; border: 6px solid #1b1a17; }
+.mission figcaption { margin-top: 10px; }
+.mission .fig { color: var(--rust); font-family: var(--mono); font-size: 0.72rem; }
+.mission strong { display: block; font-size: 1.05rem; }
+.mission span { color: var(--ink-2); font-family: var(--serif); font-size: 0.95rem; }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.panel { background: var(--night); color: var(--panel-text); border-radius: 4px; padding: 44px; box-shadow: 4px 4px 0 rgba(26, 41, 64, 0.25); }
+.panel .eyebrow { color: var(--amber); }
+.panel p { color: #c9c3b4; font-family: var(--serif); max-width: 40em; }
+.panel p.eyebrow { font-family: var(--mono); color: var(--amber); }
+.stamp { display: inline-block; font-weight: 900; letter-spacing: 0.04em; color: #8fd89a; border: 3px solid currentColor; border-radius: 4px; padding: 4px 12px; transform: rotate(-4deg); margin-top: 8px; }
+
+/* Text pages */
+.page { padding: 56px 0 72px; }
+.page .wrap { max-width: 760px; }
+.page h2 { font-size: 1.5rem; margin-top: 44px; }
+.page p, .page li { font-family: var(--serif); color: var(--ink-2); }
+details { border-top: 1px solid var(--line); padding: 14px 0; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 650; }
+details p { margin: 10px 0 0; }
+.button { display: inline-block; padding: 10px 18px; border: 1.5px solid var(--ink); border-radius: 4px; color: var(--ink); text-decoration: none; font-weight: 650; background: var(--surface); }
+.button:hover { background: var(--ink); color: var(--paper); }
+
+/* More apps and footer */
+.more-apps { padding: 56px 0; border-top: 1px solid var(--line); }
+.more-apps h2 { font-size: 1.4rem; }
+.more-apps ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.more-apps a { display: block; padding: 18px; border: 1.5px solid var(--line); border-radius: 4px; text-decoration: none; color: var(--ink); }
+.more-apps a:hover { border-color: var(--ink); }
+.more-apps span { display: block; color: var(--ink-2); font-family: var(--serif); }
+
+footer { border-top: 5px solid var(--ink); padding: 28px 0 40px; font-size: 0.85rem; color: var(--ink-2); }
+footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+footer p { margin: 0; max-width: 46em; }
+footer ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+
+@media (max-width: 860px) {
+  .hero-grid, .split, .steps, .features { grid-template-columns: 1fr; }
+  .split.reverse > :first-child { order: 0; }
+  .hero-copy { padding-bottom: 24px; }
+  .hero-shots .device { width: 44%; }
+  section { padding: 56px 0; }
+}
