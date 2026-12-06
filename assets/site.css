@@ -129,6 +129,12 @@ section + section { border-top: 1px solid var(--line); }
 
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
+/* Flight log: the Settings screenshot and the achievement badges. */
+.log-shot { display: flex; justify-content: center; }
+.log-shot .device { width: min(100%, 300px); }
+.badges { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.badges img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--ink); display: block; }
+
 .panel { background: var(--night); color: var(--panel-text); border-radius: 4px; padding: 44px; box-shadow: 4px 4px 0 rgba(26, 41, 64, 0.25); }
 .panel .eyebrow { color: var(--amber); }
 .panel p { color: #c9c3b4; font-family: var(--serif); max-width: 40em; }
